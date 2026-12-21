@@ -44,6 +44,48 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 @media (prefers-reduced-motion: reduce){.star,.layer-far,.layer-mid,.layer-near,.nebula,.shooting,.galaxy-core{animation:none}.shooting{display:none}}
 </style>
 <style>html{scroll-behavior:smooth}input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:1px solid #D9C7A3;outline-offset:3px}</style>
+
+<style>
+.ar-wrap{max-width:1360px;margin:0 auto;padding:120px 40px}
+.ar-sec{border-top:1px solid #262624}
+.ar-lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;color:#8C8A84}
+.ar-h2{margin:0;font-weight:300;font-size:clamp(48px,6vw,96px);line-height:1;letter-spacing:-.04em}
+.ar-lead{margin:0;max-width:440px;font-size:17px;line-height:1.6;color:#8C8A84}
+.ar-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:64px}
+.ar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid #262624;border-left:1px solid #262624}
+.ar-cell{border-right:1px solid #262624;border-bottom:1px solid #262624;padding:36px;display:flex;flex-direction:column;gap:16px;background:rgba(10,10,9,.55)}
+.ar-cell h3{margin:0;font-weight:400;font-size:28px;letter-spacing:-.02em}
+.ar-cell p{margin:0;font-size:16px;line-height:1.65;color:#B5B2AB}
+.ar-cell ul{margin:0;padding:0 0 0 18px;font-size:15px;line-height:1.8;color:#B5B2AB}
+.ar-gold{color:#D9C7A3}
+.ar-serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
+.ar-mock{background:rgba(14,13,20,.9);border:1px solid #2E2D2A;padding:24px;display:flex;flex-direction:column;gap:14px}
+.ar-tag{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;color:#8C8A84;border:1px solid #3A3936;padding:4px 8px}
+.ar-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ar-kpi{border:1px solid #262624;padding:14px}
+.ar-kpi b{display:block;font-weight:300;font-size:30px;letter-spacing:-.03em;color:#ECE9E2}
+.ar-kpi span{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:#8C8A84}
+.ar-bars{display:flex;align-items:flex-end;gap:8px;height:90px;border-bottom:1px solid #262624;padding-top:6px}
+.ar-bars i{flex:1;background:linear-gradient(#D9C7A3,#8a7a5c);opacity:.85}
+.ar-chat{display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
+.ar-in{align-self:flex-start;max-width:85%;background:#1c1c1b;padding:10px 12px;color:#ECE9E2}
+.ar-out{align-self:flex-end;max-width:85%;background:#1f2a22;padding:10px 12px;color:#E6F0E8}
+.ar-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:#8C8A84;align-self:center}
+.ar-table{width:100%;border-collapse:collapse;font-size:16px}
+.ar-table th,.ar-table td{border-bottom:1px solid #262624;padding:18px 16px;text-align:left;vertical-align:top}
+.ar-table th{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;color:#8C8A84;font-weight:400}
+.ar-table td{color:#B5B2AB}
+.ar-table td:first-child{color:#ECE9E2}
+.ar-table .us{background:rgba(217,199,163,.06);color:#ECE9E2}
+.ar-faq details{border-top:1px solid #262624;padding:26px 0}
+.ar-faq details:last-child{border-bottom:1px solid #262624}
+.ar-faq summary{cursor:pointer;list-style:none;font-size:22px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:24px;min-height:44px;align-items:center}
+.ar-faq summary::-webkit-details-marker{display:none}
+.ar-faq summary::after{content:"+";font-family:'JetBrains Mono',monospace;color:#8C8A84}
+.ar-faq details[open] summary::after{content:"–"}
+.ar-faq p{margin:14px 0 0;max-width:820px;font-size:17px;line-height:1.65;color:#B5B2AB}
+.ar-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:#ECE9E2;color:#0A0A09 !important;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.14em}
+</style>
 </head>
 <body>
 <div style="font-family: 'Inter Tight', system-ui, sans-serif; font-weight: 400; color: #ECE9E2; background: #060607; width: 100%; min-height: 100vh; position: relative; overflow: hidden">
@@ -96,9 +138,10 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 <nav aria-label="Main" style="max-width: 1360px; margin: 0 auto; padding: 26px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
 <a href="#top" aria-label="Automate Revenue home" style="text-decoration: none; color: #ECE9E2; display: flex; align-items: baseline; gap: 2px; font-size: 22px; letter-spacing: -0.02em"><span style="font-weight: 500">Automate</span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 25px; color: #D9C7A3">Revenue</span></a>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 36px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em">
-<a href="#services" style="text-decoration: none; color: #8C8A84">SERVICES</a>
-<a href="#method" style="text-decoration: none; color: #8C8A84">METHOD</a>
-<a href="#calculator" style="text-decoration: none; color: #8C8A84">CALCULATOR</a>
+<a href="#engine" style="text-decoration: none; color: #8C8A84">ENGINE</a>
+<a href="#industries" style="text-decoration: none; color: #8C8A84">INDUSTRIES</a>
+<a href="#pricing" style="text-decoration: none; color: #8C8A84">PRICING</a>
+<a href="#faq" style="text-decoration: none; color: #8C8A84">FAQ</a>
 <a href="#contact" style="text-decoration: none; color: #ECE9E2; border-bottom: 1px solid #ECE9E2; padding: 12px 0 4px">BOOK AN AUDIT ↗</a>
 </div>
 </nav>
@@ -112,7 +155,7 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 </div>
 <h1 style="margin: 0; font-weight: 300; font-size: clamp(64px, 11vw, 176px); line-height: 0.92; letter-spacing: -0.045em">Revenue,<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em">on autopilot.</span></h1>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px; border-top: 1px solid #262624; padding-top: 32px">
-<p style="flex: 1 1 420px; max-width: 520px; margin: 0; font-size: 20px; line-height: 1.55; color: #B5B2AB">We build the quiet systems behind growing businesses. Every lead answered in seconds, every follow-up remembered, every meeting booked.</p>
+<p style="flex: 1 1 420px; max-width: 520px; margin: 0; font-size: 20px; line-height: 1.55; color: #B5B2AB">The Revenue Engine for growing businesses — from first enquiry to repeat customer. Every lead answered in seconds, every follow-up remembered, every customer brought back.</p>
 <div style="display: flex; gap: 48px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">
 <span>SCROLL TO EXPLORE</span>
 <span>01 / 05</span>
@@ -127,6 +170,13 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 <p style="flex: 1 1 640px; min-width: 0; margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.18; letter-spacing: -0.025em; font-weight: 300">We don't replace your people with bots. <span style="color: #6E6C67">Software handles the instant reply, the reminder and the calendar link — so your team spends its time with customers, not chasing them.</span></p>
 </div>
 </section>
+
+<!-- ENGINE -->
+<section id="engine" class="ar-sec"><div class="ar-wrap">
+<div class="ar-head"><h2 class="ar-h2">The Revenue <span class="ar-serif">Engine.</span></h2>
+<p class="ar-lead">Most agencies help you get more leads. We make sure you don't waste the ones you already pay for — then turn them into customers who come back.</p></div>
+<div class="ar-grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="ar-cell"><span class="ar-lbl">I. — PROMOTE</span><h3>Promote.</h3><p>Get seen by the right people.</p><ul><li>AI-assisted social content</li><li>Ad tracking that shows which ads bring paying customers</li><li>Ad feedback loop to Google &amp; Meta</li></ul></div><div class="ar-cell"><span class="ar-lbl">II. — CAPTURE</span><h3>Capture.</h3><p>Answer every enquiry in seconds.</p><ul><li>Instant reply on WhatsApp, text &amp; email</li><li>Missed-call text-back</li><li>AI WhatsApp assistant &amp; phone receptionist</li></ul></div><div class="ar-cell"><span class="ar-lbl">III. — CONVERT</span><h3>Convert.</h3><p>Turn interest into booked appointments.</p><ul><li>Calendar booking &amp; reminders</li><li>No-show protection</li><li>Follow-ups until it's booked</li></ul></div><div class="ar-cell"><span class="ar-lbl">IV. — KEEP</span><h3>Keep.</h3><p>Bring customers back, again and again.</p><ul><li>Rebooking &amp; win-back</li><li>Reviews &amp; referrals</li><li>Monthly results dashboard</li></ul></div></div>
+</div></section>
 
 <!-- SYSTEM DIAGRAM -->
 <section id="system" style="border-top: 1px solid #262624">
@@ -188,6 +238,58 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 </div>
 </section>
 
+<!-- PRODUCT -->
+<section id="product" class="ar-sec"><div class="ar-wrap">
+<div class="ar-head"><h2 class="ar-h2">See it <span class="ar-serif">working.</span></h2>
+<p class="ar-lead">What you and your customers actually see. Illustrative examples — your messages, brand and numbers are set up for your business.</p></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px">
+
+<div class="ar-mock"><span class="ar-tag">EXAMPLE · CUSTOMER'S PHONE</span>
+<div class="ar-chat">
+<span class="ar-time">9:42 PM</span>
+<div class="ar-in">Hi, how much is laser hair removal? Do you have Saturday slots?</div>
+<div class="ar-out">Hi Riya! Thanks for asking. Pricing depends on the area you'd like treated — which one are you thinking of?<br><br>1 · Face &nbsp; 2 · Arms &nbsp; 3 · Full body</div>
+<span class="ar-time">9:42 PM · replied in 4 seconds</span>
+<div class="ar-in">3</div>
+<div class="ar-out">Great choice. Pick a free consultation time here: book.yourclinic.com — or our team will call you at 10:30 AM tomorrow.</div>
+<div class="ar-out" style="background:#1c2230">✓ Saturday 11:00 AM booked. We'll remind you on Friday.</div>
+</div></div>
+
+<div class="ar-mock"><span class="ar-tag">EXAMPLE · YOUR DASHBOARD</span>
+<div class="ar-kpis">
+<div class="ar-kpi"><b>212</b><span>ENQUIRIES THIS MONTH</span></div>
+<div class="ar-kpi"><b>38s</b><span>AVG. REPLY TIME</span></div>
+<div class="ar-kpi"><b>64</b><span>APPOINTMENTS BOOKED</span></div>
+<div class="ar-kpi"><b class="ar-gold">7%</b><span>NO-SHOW RATE</span></div>
+</div>
+<span class="ar-lbl" style="font-size:10px">BOOKINGS BY WEEK</span>
+<div class="ar-bars" aria-hidden="true"><i style="height:38%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:74%"></i><i style="height:90%"></i></div>
+</div>
+
+<div class="ar-mock"><span class="ar-tag">EXAMPLE · MONTHLY REPORT</span>
+<p style="margin:0;font-size:22px;letter-spacing:-.01em">November at a glance</p>
+<table class="ar-table" style="font-size:14px">
+<tr><td>Leads answered under 60s</td><td style="text-align:right">98%</td></tr>
+<tr><td>Missed calls recovered</td><td style="text-align:right">23</td></tr>
+<tr><td>Patients rebooked by reminder</td><td style="text-align:right">31</td></tr>
+<tr><td>New Google reviews</td><td style="text-align:right">14</td></tr>
+</table>
+<p style="margin:0;font-size:14px;line-height:1.6;color:#8C8A84"><span class="ar-gold">Next month:</span> test a Tuesday-closed auto-reply that offers Wednesday slots first.</p>
+</div>
+
+</div></div></section>
+
+<!-- INDUSTRIES -->
+<section id="industries" class="ar-sec"><div class="ar-wrap">
+<div class="ar-head"><h2 class="ar-h2">Built for <span class="ar-serif">you.</span></h2>
+<p class="ar-lead">Businesses where customers enquire before they buy — and every customer is worth chasing.</p></div>
+<div class="ar-grid">
+<div class="ar-cell"><span class="ar-lbl">01 — CLINICS &amp; MED SPAS</span><h3>Clinics.</h3><p>Ad leads that message at night, patients who never book their next session, no-shows that leave gaps in the day.</p><ul><li>24/7 WhatsApp replies &amp; booking</li><li>Session and top-up reminders</li><li>Review requests after treatment</li></ul></div>
+<div class="ar-cell"><span class="ar-lbl">02 — HOME SERVICES</span><h3>Home services.</h3><p>Calls missed while you're on a job, quotes that go quiet, customers who forget to rebook a service.</p><ul><li>Missed-call text-back</li><li>Quote follow-ups until a yes or no</li><li>Seasonal service reminders</li></ul></div>
+<div class="ar-cell"><span class="ar-lbl">03 — REAL ESTATE</span><h3>Real estate.</h3><p>Portal leads that go cold in hours, viewings that don't happen, past clients who never hear from you again.</p><ul><li>Instant reply to every portal lead</li><li>Viewing booking &amp; reminders</li><li>Past-client and referral follow-up</li></ul></div>
+</div>
+</div></section>
+
 <!-- SERVICES -->
 <section id="services" style="border-top: 1px solid #262624">
 <div style="max-width: 1360px; margin: 0 auto; padding: 120px 40px 80px">
@@ -197,75 +299,81 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 </div>
 
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">01 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">01 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">Instant reply.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Every new enquiry receives a considered reply within seconds — by WhatsApp, text or email — written in your voice.</p>
 <span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">CAPTURE</span>
 </div>
 
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">02 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">02 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">Alerts &amp; routing.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">The right person is notified the moment a serious enquiry arrives, with everything they need to call back.</p>
 <span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">CAPTURE</span>
 </div>
 
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">03 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">03 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">Follow-through.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Your team is reminded who to check in with, and when. No interested customer is quietly forgotten.</p>
-<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">NURTURE</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">CONVERT</span>
 </div>
 
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">04 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">04 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">Booking.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Serious customers choose a time that lands directly in your calendar, with reminders that reduce no-shows.</p>
 <span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">CONVERT</span>
 </div>
 
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">05 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">05 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">CRM &amp; reporting.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Every lead and deal held in one place, with a single page that shows what is working and what is not.</p>
-<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">MEASURE</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">KEEP</span>
 </div>
 
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">06 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">06 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">After the sale.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Reviews and referrals requested at the right moment; late invoices met with polite, timely reminders.</p>
-<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">RETAIN</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">KEEP</span>
 </div>
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">07 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">07 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">AI WhatsApp assistant.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Answers common questions — timings, location, starting prices — in a natural, on-brand way, then hands the conversation to your team.</p>
-<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">ANSWER</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">CAPTURE</span>
 </div>
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">08 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">08 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">AI phone receptionist.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Picks up when your team is busy or closed, books the appointment and sends you a short summary of the call.</p>
-<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">ANSWER</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">CAPTURE</span>
 </div>
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">09 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">09 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">No-show protection.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Confirm-or-reschedule reminders and optional deposits, so booked slots turn into people in the chair.</p>
 <span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">CONVERT</span>
 </div>
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">10 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">10 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">Ad feedback loop.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Tells Google and Meta which leads actually booked, so your ads find more people like your best customers.</p>
-<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">GROW</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">PROMOTE</span>
 </div>
 <div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
-<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">11 / 11</span>
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">11 / 12</span>
 <h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">Rebooking &amp; win-back.</h3>
 <p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">Session, top-up and renewal reminders, plus a friendly nudge to customers you haven't seen in six months.</p>
-<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">RETAIN</span>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">KEEP</span>
+</div>
+<div style="border-top: 1px solid #262624; padding: 40px 0; display: flex; flex-wrap: wrap; gap: 32px; align-items: baseline">
+<span style="flex: 0 0 110px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">12 / 12</span>
+<h3 style="flex: 1 1 360px; min-width: 0; margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; line-height: 1.1">Content &amp; ad reporting.</h3>
+<p style="flex: 1 1 380px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.6; color: #B5B2AB">AI-assisted social posts on a schedule, and one simple report showing which ads and posts brought paying customers.</p>
+<span style="flex: 0 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #D9C7A3; border: 1px solid #4A4438; padding: 7px 10px">PROMOTE</span>
 </div>
 
 <div style="border-top: 1px solid #262624"></div>
@@ -273,28 +381,11 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 </section>
 
 <!-- METHOD -->
-<section id="method" style="border-top: 1px solid #262624">
-<div style="max-width: 1360px; margin: 0 auto; padding: 120px 40px">
-<h2 style="margin: 0 0 80px; font-weight: 300; font-size: clamp(48px, 6vw, 96px); line-height: 1; letter-spacing: -0.04em">The Method.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px">
-<div style="border-top: 1px solid #ECE9E2; padding-top: 28px; display: flex; flex-direction: column; gap: 18px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">I. — AUDIT</span>
-<h3 style="margin: 0; font-weight: 400; font-size: 28px; letter-spacing: -0.02em">Find the gaps.</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #B5B2AB">A free review of where enquiries wait too long, get forgotten or never book. A clear written report, not a sales pitch.</p>
-</div>
-<div style="border-top: 1px solid #ECE9E2; padding-top: 28px; display: flex; flex-direction: column; gap: 18px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">II. — BUILD</span>
-<h3 style="margin: 0; font-weight: 400; font-size: 28px; letter-spacing: -0.02em">Build it in your voice.</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #B5B2AB">We connect your forms, ads, inbox, WhatsApp and calendar, and write every message the way you would. You approve it all first.</p>
-</div>
-<div style="border-top: 1px solid #ECE9E2; padding-top: 28px; display: flex; flex-direction: column; gap: 18px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">III. — MEASURE</span>
-<h3 style="margin: 0; font-weight: 400; font-size: 28px; letter-spacing: -0.02em">Watch it compound.</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #B5B2AB">One simple page shows how fast you reply, how many meetings get booked, and what improves each month.</p>
-</div>
-</div>
-</div>
-</section>
+<section id="method" class="ar-sec"><div class="ar-wrap">
+<div class="ar-head"><h2 class="ar-h2">Your first <span class="ar-serif">14 days.</span></h2>
+<p class="ar-lead">No six-month project. You see it working in a week, and see the numbers in two.</p></div>
+<div class="ar-grid"><div class="ar-cell" style="background:transparent"><span class="ar-lbl ar-gold">DAY 1</span><h3>Audit.</h3><p>We test how fast you reply today, map where leads come from, and show you exactly where customers slip away.</p></div><div class="ar-cell" style="background:transparent"><span class="ar-lbl ar-gold">DAYS 2–6</span><h3>Build.</h3><p>We connect your WhatsApp, calls, forms, calendar and ads, and write every message in your voice. You approve it all.</p></div><div class="ar-cell" style="background:transparent"><span class="ar-lbl ar-gold">DAY 7</span><h3>Live.</h3><p>Every new enquiry is answered in seconds. Your team gets alerts and reminders from day one.</p></div><div class="ar-cell" style="background:transparent"><span class="ar-lbl ar-gold">DAY 14</span><h3>First report.</h3><p>Reply times, bookings and no-shows, before and after — plus the next thing we'll improve.</p></div></div>
+</div></section>
 
 <!-- CALCULATOR -->
 <section id="calculator" style="border-top: 1px solid #262624">
@@ -330,6 +421,24 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 </div>
 </section>
 
+<!-- COMPARE -->
+<section id="compare" class="ar-sec"><div class="ar-wrap">
+<div class="ar-head"><h2 class="ar-h2">Why not just <span class="ar-serif">a bot?</span></h2>
+<p class="ar-lead">WhatsApp auto-replies and bot tools are useful. If that's all you need, we'll tell you. Here's the difference.</p></div>
+<div style="overflow-x:auto">
+<table class="ar-table" style="min-width:720px">
+<thead><tr><th></th><th>DO IT YOURSELF</th><th>BOT TOOL</th><th class="us ar-gold">AUTOMATEREVENUE</th></tr></thead>
+<tbody>
+<tr><td>Instant WhatsApp reply</td><td>Basic away message</td><td>Yes</td><td class="us">Yes, with questions &amp; booking</td></tr>
+<tr><td>Calls, website forms &amp; Instagram</td><td>No</td><td>Usually not</td><td class="us">All in one system</td></tr>
+<tr><td>Bookings, reminders, no-shows</td><td>By hand</td><td>Partly</td><td class="us">Automatic</td></tr>
+<tr><td>Rebooking &amp; win-back</td><td>If someone remembers</td><td>No</td><td class="us">Automatic, per customer</td></tr>
+<tr><td>Tells your ads which leads booked</td><td>No</td><td>No</td><td class="us">Yes</td></tr>
+<tr><td>Who sets it up, writes it, fixes it</td><td>You</td><td>You</td><td class="us">We do</td></tr>
+<tr><td>Monthly results report</td><td>No</td><td>No</td><td class="us">Yes</td></tr>
+</tbody></table></div>
+</div></section>
+
 <!-- ENGAGEMENTS -->
 <section id="pricing" style="border-top: 1px solid #262624">
 <div style="max-width: 1360px; margin: 0 auto; padding: 120px 40px">
@@ -363,12 +472,37 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 </div>
 </section>
 
+<!-- GUARANTEE -->
+<section id="guarantee" class="ar-sec"><div class="ar-wrap" style="padding-top:100px;padding-bottom:100px">
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0"><span class="ar-lbl ar-gold">(THE 60-SECOND PROMISE)</span>
+<p style="margin:20px 0 0;font-weight:300;font-size:clamp(30px,3.6vw,52px);line-height:1.15;letter-spacing:-.025em">If your average reply time isn't under <span class="ar-serif ar-gold">60 seconds</span> in your first month, your next month is on us.</p></div>
+<a class="ar-btn" href="#contact">BOOK A FREE AUDIT ↗</a>
+</div></div></section>
+
+<!-- FOUNDER -->
+<section id="founder" class="ar-sec"><div class="ar-wrap">
+<div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+<div aria-hidden="true" style="flex:0 0 200px;height:240px;border:1px solid #2E2D2A;background:radial-gradient(circle at 50% 40%,rgba(217,199,163,.18),rgba(10,10,9,.6) 70%);display:flex;align-items:center;justify-content:center"><span class="ar-serif ar-gold" style="font-size:64px">KB</span></div>
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:20px"><span class="ar-lbl">(WHY WE STARTED)</span>
+<p style="margin:0;font-weight:300;font-size:clamp(26px,2.8vw,40px);line-height:1.2;letter-spacing:-.02em">Businesses pay good money for every lead — then lose them to a slow reply or a forgotten follow-up.</p>
+<p style="margin:0;font-size:17px;line-height:1.65;color:#B5B2AB;max-width:640px">AutomateRevenue was founded by Kartik Bishnoi, with a background in real estate, marketing, events and lead automation. The idea is simple: let software do the repetitive work, so your people can spend their time with customers.</p>
+<span class="ar-lbl ar-gold">KARTIK BISHNOI — FOUNDER</span></div>
+</div></div></section>
+
+<!-- FAQ -->
+<section id="faq" class="ar-sec"><div class="ar-wrap">
+<div class="ar-head"><h2 class="ar-h2">Questions<span class="ar-serif">.</span></h2></div>
+<div class="ar-faq"><details><summary>Can't WhatsApp already do this?</summary><p>WhatsApp Business has a free greeting and away message — and if that's all you need, we'll show you how to switch it on. We connect WhatsApp to your calls, website, calendar, customer list and ads, then run and improve it every month.</p></details><details><summary>Will my customers know it's automated?</summary><p>The first reply is instant, friendly and written in your voice. Real conversations go to your team. The goal is never to replace people — it's to make sure no one waits.</p></details><details><summary>Do I own my data?</summary><p>Yes. Your customer list, messages and accounts are yours. If you ever leave, we hand everything over.</p></details><details><summary>How long does setup take?</summary><p>Most businesses are live in 7 days and get their first results report on day 14.</p></details><details><summary>Is there a long contract?</summary><p>No. Monthly plans, cancel with 30 days' notice.</p></details><details><summary>Do you work outside North America?</summary><p>Yes. We work with businesses in Canada, the US, the UAE and India, and quote local pricing where it makes sense.</p></details></div>
+</div></section>
+
 <!-- CONTACT -->
 <section id="contact" style="border-top: 1px solid #262624">
 <div style="max-width: 1360px; margin: 0 auto; padding: 140px 40px 100px; display: flex; flex-direction: column; gap: 64px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">(CONTACT)</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #8C8A84">(TRY IT LIVE)</span>
 <h2 style="margin: 0; font-weight: 300; font-size: clamp(56px, 9vw, 150px); line-height: 0.95; letter-spacing: -0.045em">Let's find what<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em">you're missing.</span></h2>
 
+<p style="margin: 0; max-width: 760px; font-size: 20px; line-height: 1.55; color: #B5B2AB">This form runs the same system we build for clients. Send it and check your inbox: <span class="ar-gold">your reply arrives in under a minute.</span> Then we'll book your free audit.</p>
 <form id="contact-form" novalidate style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; border-top: 1px solid #262624; padding-top: 40px">
 <label style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8C8A84">FIRST NAME</span><input name="first_name" required autocomplete="given-name" style="width: 100%; box-sizing: border-box; background: rgba(10,10,9,0.7); border: 1px solid #3A3936; color: #ECE9E2; font: inherit; font-size: 17px; padding: 14px 16px; min-height: 52px"></label>
 <label style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8C8A84">LAST NAME</span><input name="last_name" autocomplete="family-name" style="width: 100%; box-sizing: border-box; background: rgba(10,10,9,0.7); border: 1px solid #3A3936; color: #ECE9E2; font: inherit; font-size: 17px; padding: 14px 16px; min-height: 52px"></label>
