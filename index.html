@@ -446,7 +446,7 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 <p id="form-status" role="status" aria-live="polite" style="margin: 0; font-size: 16px; color: #B5B2AB">You'll get a reply in under a minute — try it.</p>
 </div>
 </form>
-<p style="margin: 0; font-size: 17px; color: #8C8A84">Rather pick a time yourself? <a href="https://cal.com/aumnia-a1p8td/30min" target="_blank" rel="noopener" style="color: #ECE9E2">Book a free 30-minute audit ↗</a> &nbsp;·&nbsp; Prefer email? <a href="mailto:hello@automaterevenue.com" style="color: #ECE9E2">hello@automaterevenue.com</a></p>
+<p style="margin: 0; font-size: 17px; color: #8C8A84">Rather pick a time yourself? <a href="https://cal.com/aumnia-a1p8td/30min" target="_blank" rel="noopener" style="color: #ECE9E2">Book a free 30-minute audit ↗</a></p>
 </div>
 </section>
 
@@ -615,7 +615,7 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
       })
       .catch(function () {
         status.style.color = '#E8A0A0';
-        status.textContent = 'Something went wrong. Please email hello@automaterevenue.com.';
+        status.textContent = 'Something went wrong. Please try again, or book a time using the link below.';
       })
       .finally(function () { btn.disabled = false; btn.style.opacity = '1'; });
   });
