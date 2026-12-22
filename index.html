@@ -539,6 +539,46 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
   ids.forEach(function (id) { document.getElementById(id).addEventListener('input', calc); });
   calc();
 
+  // ---------- ad tracking: remember where this visitor first came from ----------
+  // Keeps the first visit's ad tags (utm_*, gclid, fbclid) for 90 days, so a lead is
+  // credited to the ad that brought them even if they come back later to fill the form.
+  var TRACK_KEY = 'ar_first_touch';
+  function readTouch() {
+    try { var t = JSON.parse(localStorage.getItem(TRACK_KEY) || 'null'); if (t && Date.now() - t.at < 90 * 864e5) return t; } catch (err) {}
+    return null;
+  }
+  function labelSource(q, ref) {
+    var src = (q.get('utm_source') || '').toLowerCase(), med = (q.get('utm_medium') || '').toLowerCase();
+    var paid = /cpc|ppc|paid|ads?$|display|social-paid|paidsocial/.test(med);
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || (/google/.test(src) && paid)) return 'Google Ads';
+    if (/facebook|instagram|meta|^fb$|^ig$/.test(src)) return paid ? 'Meta Ads' : 'Facebook / Instagram';
+    if (q.get('fbclid')) return 'Facebook / Instagram';
+    if (src) return src.charAt(0).toUpperCase() + src.slice(1) + (med ? ' (' + med + ')' : '');
+    var host = '';
+    try { host = ref ? new URL(ref).hostname.replace(/^www\./, '') : ''; } catch (err) {}
+    if (!host || host === location.hostname.replace(/^www\./, '')) return 'Direct';
+    if (/google\./.test(host)) return 'Google search';
+    if (/bing\.|duckduckgo|yahoo\./.test(host)) return 'Other search';
+    if (/facebook|instagram|linkedin|t\.co|twitter|x\.com|tiktok|youtube/.test(host)) return 'Social: ' + host;
+    return 'Referral: ' + host;
+  }
+  (function captureTouch() {
+    var q = new URLSearchParams(location.search);
+    var tagged = ['utm_source', 'utm_campaign', 'gclid', 'gbraid', 'wbraid', 'fbclid'].some(function (k) { return q.get(k); });
+    if (readTouch() && !tagged) return;                      // keep the first visit unless a new ad click arrives
+    var touch = {
+      at: Date.now(),
+      source: labelSource(q, document.referrer),
+      campaign: q.get('utm_campaign') || '',
+      ad: q.get('utm_content') || q.get('utm_term') || '',
+      click_id: q.get('gclid') ? 'gclid:' + q.get('gclid') : q.get('fbclid') ? 'fbclid:' + q.get('fbclid') : '',
+      landing_page: location.pathname + location.search,
+      referrer: document.referrer || ''
+    };
+    try { localStorage.setItem(TRACK_KEY, JSON.stringify(touch)); } catch (err) {}
+    window.__arTouch = touch;
+  })();
+
   // ---------- contact form -> lead automation ----------
   var WEBHOOK = 'https://hook.us2.make.com/takgwdaxkqnrnapfcdaf4hef6adeuy8w';
   var form = document.getElementById('contact-form');
@@ -558,7 +598,11 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
     ['first_name', 'last_name', 'email', 'phone', 'message'].forEach(function (k) {
       body.append(k, String(data.get(k) || '').trim());
     });
-    body.append('source', 'AutomateRevenue website');
+    var touch = readTouch() || window.__arTouch || {};
+    body.append('source', touch.source || 'Direct');
+    ['campaign', 'ad', 'click_id', 'landing_page', 'referrer'].forEach(function (k) {
+      body.append(k, String(touch[k] || '').slice(0, 300));
+    });
     var btn = form.querySelector('button');
     btn.disabled = true; btn.style.opacity = '0.6';
     status.style.color = '#B5B2AB';
