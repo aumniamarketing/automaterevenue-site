@@ -507,6 +507,7 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
 <label style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8C8A84">EMAIL</span><input name="email" type="email" required autocomplete="email" style="width: 100%; box-sizing: border-box; background: rgba(10,10,9,0.7); border: 1px solid #3A3936; color: #ECE9E2; font: inherit; font-size: 17px; padding: 14px 16px; min-height: 52px"></label>
 <label style="display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8C8A84">PHONE / WHATSAPP</span><input name="phone" type="tel" autocomplete="tel" style="width: 100%; box-sizing: border-box; background: rgba(10,10,9,0.7); border: 1px solid #3A3936; color: #ECE9E2; font: inherit; font-size: 17px; padding: 14px 16px; min-height: 52px"></label>
 <label style="display: flex; flex-direction: column; gap: 10px; grid-column: 1 / -1"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.14em; color: #8C8A84">WHAT DOES YOUR BUSINESS DO, AND HOW DO LEADS COME IN?</span><textarea name="message" rows="4" style="width: 100%; box-sizing: border-box; background: rgba(10,10,9,0.7); border: 1px solid #3A3936; color: #ECE9E2; font: inherit; font-size: 17px; padding: 14px 16px; min-height: 52px; resize: vertical"></textarea></label>
+<label style="grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; color: #8C8A84; cursor: pointer"><input type="checkbox" name="sms_consent" value="yes" style="margin-top: 3px; width: 18px; height: 18px; accent-color: #D9C7A3; flex: none">Text me reminders and updates about my enquiry. Message and data rates may apply. Reply STOP to opt out at any time.</label>
 <label aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden">Leave empty<input name="company_website" tabindex="-1" autocomplete="off"></label>
 <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
 <button type="submit" style="background: #ECE9E2; color: #0A0A09; border: 0; font: inherit; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; padding: 18px 28px; min-height: 52px; cursor: pointer">BOOK MY FREE AUDIT ↗</button>
@@ -667,6 +668,7 @@ input[type=range]:focus-visible{outline:1px solid #D9C7A3;outline-offset:4px}
     });
     var touch = readTouch() || window.__arTouch || {};
     body.append('form_type', 'lead');
+    body.append('sms_consent', data.get('sms_consent') ? 'yes' : 'no');
     body.append('source', touch.source || 'Direct');
     ['campaign', 'ad', 'click_id', 'landing_page', 'referrer'].forEach(function (k) {
       body.append(k, String(touch[k] || '').slice(0, 300));
